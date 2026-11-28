@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 学习任务管理器 · PWA 版总览</title>
+<style>
+  :root {
+    --bg: #F5F6F4; --surface: #fff; --ink: #12201C; --ink-2: #3A4A45;
+    --muted: #5B6C64; --faint: #78867F;
+    --line: rgba(18,32,28,.075); --line-strong: rgba(18,32,28,.14);
+    --primary: #0F7A6B; --primary-soft: #E8F4F1; --warn: #9A5A05;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+  .board { width: 1770px; margin: 0 auto; padding: 56px 52px 64px; }
+  .mast { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; padding-bottom: 28px; border-bottom: 1px solid var(--line-strong); }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; letter-spacing: .16em; color: var(--primary); }
+  .eyebrow::before { content: ""; width: 18px; height: 1px; background: var(--primary); }
+  h1 { margin: 12px 0 0; font-size: 40px; line-height: 1.22; letter-spacing: -.035em; font-weight: 600; }
+  .sub { max-width: 1010px; margin: 12px 0 0; font-size: 13px; line-height: 1.9; color: var(--muted); text-wrap: pretty; }
+  .sub b { color: var(--ink-2); font-weight: 600; }
+  .side { flex: 0 0 auto; text-align: right; font-size: 11px; line-height: 1.95; color: var(--faint); }
+  .side strong { display: block; font-size: 12.5px; color: var(--ink-2); font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(4, 390px); gap: 40px 32px; margin-top: 36px; }
+  figure { margin: 0; }
+  .shot { overflow: hidden; background: #fff; border-radius: 16px; box-shadow: 0 0 0 1px rgba(18,32,28,.07), 0 18px 40px -26px rgba(18,32,28,.34); line-height: 0; }
+  .shot img { display: block; width: 390px; height: 844px; }
+  figcaption { padding-top: 12px; display: flex; align-items: baseline; gap: 8px; }
+  .cap-id { font-size: 11px; font-weight: 600; letter-spacing: .12em; color: var(--primary); }
+  .cap-name { font-size: 13.5px; font-weight: 600; letter-spacing: -.01em; }
+  .cap-desc { margin-left: auto; font-size: 11px; color: var(--faint); }
+  .foot { display: flex; align-items: center; gap: 20px; margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line-strong); font-size: 11px; color: var(--faint); }
+  .foot b { color: var(--ink-2); font-weight: 600; }
+  .dot { width: 6px; height: 6px; border-radius: 2px; background: var(--primary); display: inline-block; margin-right: 6px; }
+  .foot .spacer { margin-left: auto; }
+  .summary { height: 844px; padding: 34px 30px; display: flex; flex-direction: column; line-height: 1.55; }
+  .summary .eyebrow { font-size: 11px; }
+  .summary .big { margin-top: 20px; font-size: 80px; font-weight: 600; line-height: 1; letter-spacing: -.05em; color: var(--primary); font-variant-numeric: tabular-nums; }
+  .summary .big span { font-size: 26px; font-weight: 500; color: var(--faint); letter-spacing: -.01em; }
+  .summary .lead { margin: 10px 0 24px; font-size: 14px; font-weight: 600; letter-spacing: -.015em; color: var(--ink); }
+  .summary ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .summary li { display: flex; align-items: baseline; gap: 9px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 11.5px; line-height: 1.65; color: var(--muted); }
+  .summary li b { color: var(--ink-2); font-weight: 600; }
+  .summary li .ok { flex: 0 0 auto; font-size: 11px; font-weight: 600; color: var(--primary); }
+  .summary .end { margin-top: auto; padding-top: 18px; font-size: 11px; line-height: 1.85; color: var(--faint); }
+  .summary .end b { color: var(--muted); font-weight: 600; }
+</style>
+</head>
+<body>
+<main class="board">
+  <header class="mast">
+    <div>
+      <span class="eyebrow">AI 学习任务管理器 · PWA 版</span>
+      <h1>PWA 版：把数据接真</h1>
+      <p class="sub"><b>任务 CRUD、确定性排期、周负荷、16 周推演、实际耗时校准、版本恢复</b>全部由本地数据计算，存进 localStorage；手动录入、排期、负荷、推演都不依赖 AI。7 屏都能点：录入、确认、排期、专注、推演、复盘、数据，全部由本地数据驱动。</p>
+    </div>
+    <div class="side">
+      <strong>7 个界面 · 390 × 844</strong>
+      可安装 · 离线优先 · localStorage<br>
+      P07 设置可查看安装状态
+    </div>
+  </header>
+
+  <section class="grid">
+    <figure><div class="shot"><img src="shots/pwa-p01.png" alt="P01 今天"></div><figcaption><span class="cap-id">P01</span><span class="cap-name">对话 · 今天</span><span class="cap-desc">实时时间块</span></figcaption></figure>
+    <figure><div class="shot"><img src="shots/pwa-p02.png" alt="P02 新任务"></div><figcaption><span class="cap-id">P02</span><span class="cap-name">新任务 · 解析确认</span><span class="cap-desc">规则 / 手动</span></figcaption></figure>
+    <figure><div class="shot"><img src="shots/pwa-p03.png" alt="P03 本周"></div><figcaption><span class="cap-id">P03</span><span class="cap-name">本周 · 负荷与方案</span><span class="cap-desc">计算 + 重排</span></figcaption></figure>
+    <figure><div class="shot"><img src="shots/pwa-p04.png" alt="P04 专注"></div><figcaption><span class="cap-id">P04</span><span class="cap-name">专注 · 执行</span><span class="cap-desc">真实计时</span></figcaption></figure>
+    <figure><div class="shot"><img src="shots/pwa-p05.png" alt="P05 学期"></div><figcaption><span class="cap-id">P05</span><span class="cap-name">学期 · 16 周推演</span><span class="cap-desc">4×4 周网格</span></figcaption></figure>
+    <figure><div class="shot"><img src="shots/pwa-p06.png" alt="P06 复盘"></div><figcaption><span class="cap-id">P06</span><span class="cap-name">复盘 · 估时校准</span><span class="cap-desc">系数回写</span></figcaption></figure>
+    <figure><div class="shot"><img src="shots/pwa-p07.png" alt="P07 我的"></div><figcaption><span class="cap-id">P07</span><span class="cap-name">我的 · 数据</span><span class="cap-desc">CRUD / 版本</span></figcaption></figure>
+
+    <figure>
+      <div class="shot summary">
+        <span class="eyebrow">交付摘要</span>
+        <div class="big">7<span>/7</span></div>
+        <p class="lead">7 个界面 · 一条完整链路</p>
+        <ul>
+          <li><span class="ok">✓</span><span><b>任务 CRUD</b>，手动新增写入 state</span></li>
+          <li><span class="ok">✓</span><span><b>刷新持久化</b>，localStorage 读回</span></li>
+          <li><span class="ok">✓</span><span><b>确定性排期</b>，生成本周 10 个时间块</span></li>
+          <li><span class="ok">✓</span><span><b>周负荷 / 16 周推演</b>，24h 真实计算</span></li>
+          <li><span class="ok">✓</span><span><b>专注计时</b>，实际耗时写回 1 分钟</span></li>
+          <li><span class="ok">✓</span><span><b>计划版本</b>，每次变更可回滚</span></li>
+          <li><span class="ok">✓</span><span><b>可安装 + 离线缓存</b>，standalone 安全区</span></li>
+        </ul>
+        <div class="end"><b>说明</b>：本地规则解析 + 手动录入，排期/负荷/推演不依赖 AI；通过 HTTP(S) 打开可安装，界面可离线缓存。安装状态见 <b>P07 → 设置</b>。</div>
+      </div>
+      <figcaption><span class="cap-id">✓</span><span class="cap-name">交付摘要</span><span class="cap-desc">7 屏 · 一条链路</span></figcaption>
+    </figure>
+  </section>
+
+  <footer class="foot">
+    <span><i class="dot"></i>本地存储</span>
+    <span><i class="dot"></i>确定性排期</span>
+    <span><i class="dot"></i>不依赖 AI</span>
+    <span><i class="dot"></i>PWA 可安装</span>
+    <span class="spacer">安装 / 离线：P07 设置</span>
+  </footer>
+</main>
+</body>
+</html>

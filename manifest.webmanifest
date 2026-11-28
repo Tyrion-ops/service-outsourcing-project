@@ -1,0 +1,52 @@
+{
+  "id": "./",
+  "name": "AI 学习任务管理器",
+  "short_name": "学习任务",
+  "description": "把班级群通知整理成任务，算进课表空档，判断这周装不装得下，并提前看到 16 周里哪一周会崩。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#F5F6F4",
+  "theme_color": "#0F7A6B",
+  "categories": ["productivity", "education"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "shots/pwa-p01.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "今天：课程、任务和时间块"
+    },
+    {
+      "src": "shots/pwa-p05.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "学期：16 周推演"
+    }
+  ]
+}
